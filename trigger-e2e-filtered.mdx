@@ -1,0 +1,14 @@
+---
+title: "SDK retry behavior"
+description: "How many times the SDK client retries failed requests."
+---
+
+Source: [jiaming-m/jiaming-demo-app#35](https://github.com/jiaming-m/jiaming-demo-app/pull/35)
+
+## Changed behavior
+
+The SDK client `request()` function now retries a failed request up to 5 times instead of 3. The limit is set by `CLIENT_MAX_RETRIES` in `sdk/client.ts`.
+
+- A request makes up to 6 attempts in total: 1 initial attempt plus 5 retries.
+- Each attempt times out after `CLIENT_TIMEOUT_SECONDS` (45 seconds).
+- If every attempt fails, `request()` throws the error from the last attempt.
