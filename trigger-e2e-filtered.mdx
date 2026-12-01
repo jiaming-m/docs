@@ -1,0 +1,12 @@
+---
+title: "Credential header"
+description: "Send your credential in the X-Account-Key header."
+---
+
+As of jiaming-m/jiaming-demo-app#40, the API and the SDK read the credential from the `X-Account-Key` header. This replaces the previous credential header name.
+
+Send your credential in `X-Account-Key` on every request:
+
+```http
+X-Account-Key: YOUR_ACCOUNT_KEY
+```
