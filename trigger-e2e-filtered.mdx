@@ -1,0 +1,23 @@
+---
+title: "Credential header"
+description: "Send your credential in the X-Workspace-Key header."
+---
+
+Source: [jiaming-demo-app PR #39](https://github.com/jiaming-m/jiaming-demo-app/pull/39)
+
+## What changed
+
+The API and the SDK now use the `X-Workspace-Key` header for the credential. Send your credential in this header on every request.
+
+```bash
+curl https://api.example.com/users \
+  -H "X-Workspace-Key: YOUR_CREDENTIAL"
+```
+
+The SDK client sets `X-Workspace-Key` automatically from the credential you pass to it.
+
+## Value handling
+
+- The API trims leading and trailing whitespace from the header value.
+- The API reads at most the first 257 characters of the value.
+- The API treats a missing or empty value as no credential.
