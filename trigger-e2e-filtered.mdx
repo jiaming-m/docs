@@ -1,0 +1,11 @@
+---
+title: "Credential header"
+description: "Send your API credential in the X-Auth-Token header."
+---
+
+Source PR: [jiaming-m/jiaming-demo-app#32](https://github.com/jiaming-m/jiaming-demo-app/pull/32)
+
+The API and the SDK read the credential header name from the shared `CREDENTIAL_HEADER` constant in `lib/credentials.ts`. As of PR #32, that header is `X-Auth-Token`, replacing `X-Client-Key`.
+
+- **API**: reads your credential from the `X-Auth-Token` request header.
+- **SDK**: sends your credential in the `X-Auth-Token` header automatically.
