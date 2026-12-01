@@ -1,22 +1,22 @@
 ---
-title: "Authenticate API requests with the X-Auth-Token header"
-description: "Learn how to send your credential in the X-Auth-Token header when you call the API directly or through the SDK, and how to migrate from older headers."
+title: "Authenticate API requests with the X-Session-Key header"
+description: "Learn how to send your credential in the X-Session-Key header when you call the API directly or through the SDK, and how to migrate from older headers."
 ---
 
-Every API request must include your credential in the `X-Auth-Token` HTTP header. The API reads the credential from this header only.
+Every API request must include your credential in the `X-Session-Key` HTTP header. The API reads the credential from this header only and ignores leading and trailing whitespace in the value.
 
 ## Send the credential header
 
-Add the `X-Auth-Token` header to each request you make to the API.
+Add the `X-Session-Key` header to each request you make to the API.
 
 ```bash
 curl https://your-api-host/v1/users \
-  -H "X-Auth-Token: YOUR_CREDENTIAL"
+  -H "X-Session-Key: YOUR_CREDENTIAL"
 ```
 
 ## Use the SDK
 
-The SDK sends your credential in the `X-Auth-Token` header for you. Pass the credential to `request`.
+The SDK sends your credential in the `X-Session-Key` header for you. Pass the credential to `request`.
 
 ```typescript
 import { request } from "your-sdk";
@@ -31,14 +31,15 @@ The SDK also applies these defaults to each request:
 | Timeout | 45 seconds per attempt |
 | Retries | Up to 3 retries after a failed attempt |
 
-## Migrate from X-API-Key or X-Client-Key
+## Migrate from older credential headers
 
-The API no longer reads the `X-API-Key` or `X-Client-Key` headers. If your code sends the credential in either header, rename the header to `X-Auth-Token`. The credential value stays the same.
+The API no longer reads the `X-API-Key`, `X-Client-Key`, or `X-Auth-Token` headers. If your code sends the credential in any of these headers, rename the header to `X-Session-Key`. The credential value stays the same.
 
 ```diff
 - X-API-Key: YOUR_CREDENTIAL
 - X-Client-Key: YOUR_CREDENTIAL
-+ X-Auth-Token: YOUR_CREDENTIAL
+- X-Auth-Token: YOUR_CREDENTIAL
++ X-Session-Key: YOUR_CREDENTIAL
 ```
 
 If you use the SDK, update to the latest version. No code changes are required.
