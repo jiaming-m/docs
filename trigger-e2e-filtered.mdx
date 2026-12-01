@@ -1,0 +1,17 @@
+---
+title: "Credential header change"
+description: "The API and SDK send the credential in the X-Client-Key header."
+---
+
+Source: [jiaming-demo-app#29](https://github.com/jiaming-m/jiaming-demo-app/pull/29)
+
+The API reads the credential from the `X-Client-Key` header, and the SDK sends it there. Both previously used `X-API-Key`.
+
+Update any requests that set `X-API-Key` to use `X-Client-Key`:
+
+```bash
+curl https://api.example.com/users \
+  -H "X-Client-Key: YOUR_CREDENTIAL"
+```
+
+The SDK `request` function sets `X-Client-Key` automatically.
