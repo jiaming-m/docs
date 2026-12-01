@@ -1,0 +1,22 @@
+---
+title: "Client credential header"
+description: "How the API and SDK send and read the client credential."
+---
+
+<Note>
+  Source: jiaming-m/jiaming-demo-app PR #31.
+</Note>
+
+## Credential header
+
+Send your client credential in the `X-Client-Key` request header. The API reads the credential from this header, and the SDK sets it automatically on every request.
+
+```bash
+curl https://api.example.com/v1/users \
+  -H "X-Client-Key: YOUR_CLIENT_KEY"
+```
+
+## Changes in PR #31
+
+- The API and SDK now share a single `CREDENTIAL_HEADER` constant, so both always use the same header name.
+- No behavior changed. The header name is still `X-Client-Key`, and you don't need to update existing requests.
