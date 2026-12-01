@@ -1,0 +1,19 @@
+---
+title: "Credential header"
+description: "Send your credential in the X-Org-Key header."
+---
+
+Source: [jiaming-demo-app#37](https://github.com/jiaming-m/jiaming-demo-app/pull/37)
+
+The API and the SDK read the credential from the `X-Org-Key` header.
+
+```bash
+curl https://api.example.com/v1/users \
+  -H "X-Org-Key: YOUR_CREDENTIAL"
+```
+
+## Header value handling
+
+- The API trims leading and trailing whitespace from the value.
+- The API keeps only the first 257 characters of the value. It doesn't reject longer values.
+- The API treats an empty or missing header as no credential.
