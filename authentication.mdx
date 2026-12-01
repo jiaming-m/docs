@@ -1,22 +1,22 @@
 ---
-title: "Authenticate API requests with the X-Workspace-Key header"
-description: "Learn how to send your credential in the X-Workspace-Key header when you call the API directly or through the SDK, and how to migrate from older headers."
+title: "Authenticate API requests with the X-Account-Key header"
+description: "Learn how to send your credential in the X-Account-Key header when you call the API directly or through the SDK, and how to migrate from older headers."
 ---
 
-Every API request must include your credential in the `X-Workspace-Key` HTTP header. The API reads the credential from this header only and ignores leading and trailing whitespace in the value. The API treats an empty or whitespace-only value as a missing credential.
+Every API request must include your credential in the `X-Account-Key` HTTP header. The API reads the credential from this header only and ignores leading and trailing whitespace in the value. The API treats an empty or whitespace-only value as a missing credential.
 
 ## Send the credential header
 
-Add the `X-Workspace-Key` header to each request you make to the API.
+Add the `X-Account-Key` header to each request you make to the API.
 
 ```bash
 curl https://your-api-host/v1/users \
-  -H "X-Workspace-Key: YOUR_CREDENTIAL"
+  -H "X-Account-Key: YOUR_CREDENTIAL"
 ```
 
 ## Use the SDK
 
-The SDK sends your credential in the `X-Workspace-Key` header for you. Pass the credential to `request`.
+The SDK sends your credential in the `X-Account-Key` header for you. Pass the credential to `request`.
 
 ```typescript
 import { request } from "your-sdk";
@@ -33,7 +33,7 @@ The SDK also applies these defaults to each request:
 
 ## Migrate from older credential headers
 
-The API no longer reads the `X-API-Key`, `X-Client-Key`, `X-Auth-Token`, `X-Session-Key`, `X-Tenant-Key`, or `X-Org-Key` headers. If your code sends the credential in any of these headers, rename the header to `X-Workspace-Key`. The credential value stays the same.
+The API no longer reads the `X-API-Key`, `X-Client-Key`, `X-Auth-Token`, `X-Session-Key`, `X-Tenant-Key`, `X-Org-Key`, or `X-Workspace-Key` headers. If your code sends the credential in any of these headers, rename the header to `X-Account-Key`. The credential value stays the same.
 
 ```diff
 - X-API-Key: YOUR_CREDENTIAL
@@ -42,7 +42,8 @@ The API no longer reads the `X-API-Key`, `X-Client-Key`, `X-Auth-Token`, `X-Sess
 - X-Session-Key: YOUR_CREDENTIAL
 - X-Tenant-Key: YOUR_CREDENTIAL
 - X-Org-Key: YOUR_CREDENTIAL
-+ X-Workspace-Key: YOUR_CREDENTIAL
+- X-Workspace-Key: YOUR_CREDENTIAL
++ X-Account-Key: YOUR_CREDENTIAL
 ```
 
 If you use the SDK, update to the latest version. No code changes are required.
