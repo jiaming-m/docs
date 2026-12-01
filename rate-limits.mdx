@@ -1,0 +1,44 @@
+---
+title: "API rate limits: 240 requests per minute and HTTP 429"
+description: "Learn the API rate limit of 240 requests per minute, what happens when you exceed it with HTTP 429 responses, and how to retry requests safely."
+---
+
+The API limits how many requests you can send in a minute. Rate limits keep the API fast and reliable for everyone.
+
+## Limit
+
+You can send up to **240 requests per minute**. The API counts the requests you sent in the last minute.
+
+## Exceeding the limit
+
+If you send more than 240 requests in a minute, the API rejects additional requests. It returns the HTTP status code `429 Too Many Requests` with the following body:
+
+```text
+Too Many Requests
+```
+
+Requests that receive a `429` response are not processed. Send them again after your request rate drops below the limit.
+
+## Handle rate limit responses
+
+Check for a `429` status code and retry the request after a delay. Increase the delay after each failed attempt so your client backs off until it is under the limit.
+
+```typescript
+async function fetchWithRetry(url: string, init?: RequestInit, maxRetries = 5): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(url, init);
+    if (response.status !== 429 || attempt >= maxRetries) {
+      return response;
+    }
+    // Wait 1s, 2s, 4s, ... before retrying.
+    const delayMs = 1000 * 2 ** attempt;
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
+  }
+}
+
+const response = await fetchWithRetry('/v1/users?limit=55');
+```
+
+<Tip>
+  To stay under the limit, spread requests evenly over time instead of sending them in bursts.
+</Tip>
