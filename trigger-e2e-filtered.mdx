@@ -1,0 +1,13 @@
+---
+title: "Credential header"
+description: "Send your credential in the X-Session-Key header."
+---
+
+Source: [jiaming-m/jiaming-demo-app#33](https://github.com/jiaming-m/jiaming-demo-app/pull/33)
+
+The API and the SDK use the `X-Session-Key` header for the credential. The API trims leading and trailing whitespace from the header value before reading it.
+
+```bash
+curl https://api.example.com/v1/users \
+  -H "X-Session-Key: YOUR_SESSION_KEY"
+```
