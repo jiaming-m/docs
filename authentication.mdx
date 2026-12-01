@@ -1,0 +1,43 @@
+---
+title: "Authenticate API requests with the X-Client-Key header"
+description: "Learn how to send your credential in the X-Client-Key header when you call the API directly or through the SDK, and how to migrate from X-API-Key."
+---
+
+Every API request must include your credential in the `X-Client-Key` HTTP header. The API reads the credential from this header only.
+
+## Send the credential header
+
+Add the `X-Client-Key` header to each request you make to the API.
+
+```bash
+curl https://your-api-host/v1/users \
+  -H "X-Client-Key: YOUR_CREDENTIAL"
+```
+
+## Use the SDK
+
+The SDK sends your credential in the `X-Client-Key` header for you. Pass the credential to `request`.
+
+```typescript
+import { request } from "your-sdk";
+
+const response = await request("https://your-api-host/v1/users", process.env.CLIENT_KEY);
+```
+
+The SDK also applies these defaults to each request:
+
+| Setting | Value |
+| --- | --- |
+| Timeout | 30 seconds per attempt |
+| Retries | Up to 3 retries after a failed attempt |
+
+## Migrate from X-API-Key
+
+The API no longer reads the `X-API-Key` header. If your code sends the credential in `X-API-Key`, rename the header to `X-Client-Key`. The credential value stays the same.
+
+```diff
+- X-API-Key: YOUR_CREDENTIAL
++ X-Client-Key: YOUR_CREDENTIAL
+```
+
+If you use the SDK, update to the latest version. No code changes are required.
