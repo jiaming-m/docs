@@ -1,0 +1,12 @@
+---
+title: "Credential header"
+description: "Send your credential in the X-Project-Key header."
+---
+
+As of [jiaming-demo-app#41](https://github.com/jiaming-m/jiaming-demo-app/pull/41), the API and the SDK read the credential from the `X-Project-Key` header.
+
+Include the header on every API request:
+
+```http
+X-Project-Key: YOUR_KEY
+```
