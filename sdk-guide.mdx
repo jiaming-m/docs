@@ -1,0 +1,12 @@
+---
+title: "SDK guide"
+description: "How the client SDK sends requests"
+---
+
+## Authentication
+
+The SDK sends your credential in the `X-Project-Key` header on every request.
+
+## Timeouts and retries
+
+Each request times out after 45 seconds. A failed request is retried up to 5 times.
