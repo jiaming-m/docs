@@ -1,0 +1,12 @@
+---
+title: "Credential header"
+description: "Send your credential in the X-Tenant-Token header"
+---
+
+As of [jiaming-demo-app#42](https://github.com/jiaming-m/jiaming-demo-app/pull/42), the API and the SDK read the credential from the `X-Tenant-Token` header. They no longer read it from `X-Project-Key`.
+
+Update your requests to send the credential in `X-Tenant-Token`:
+
+```http
+X-Tenant-Token: YOUR_CREDENTIAL
+```
